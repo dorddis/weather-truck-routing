@@ -30,6 +30,7 @@ const PLAIN_STYLE: StyleSpecification = {
   layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#e6ebee' } }],
 }
 const UNITED_STATES: [number, number, number, number] = [-122, 27, -72, 48]
+const SMALL_MAP_PX = 600
 const NO_FEATURES: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] }
 
 interface Props {
@@ -185,6 +186,12 @@ export default function RouteMap({ routes, selected, onSelect, heatmap, mode, ho
       created.touchZoomRotate.disableRotation()
       created.addControl(new NavigationControl({ showCompass: false }), 'top-right')
       created.addControl(new ScaleControl({ unit: 'imperial' }), 'bottom-left')
+      created.once('idle', () => {
+        // On a phone the open credits would cover the map. The button to open them stays.
+        if (node.clientWidth < SMALL_MAP_PX) {
+          node.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
+        }
+      })
       created.once('style.load', () => {
         addLayers(created)
         setMap(created)
@@ -214,7 +221,7 @@ export default function RouteMap({ routes, selected, onSelect, heatmap, mode, ho
   }, [routes])
   useEffect(() => {
     if (!map || !roads) return
-    const small = map.getContainer().clientWidth < 600
+    const small = map.getContainer().clientWidth < SMALL_MAP_PX
     map.fitBounds(bounds(latestRoutes.current.map((route) => route.path)), {
       padding: small ? 36 : { top: 60, bottom: 60, left: 70, right: 90 },
       duration: 0,
@@ -237,7 +244,8 @@ export default function RouteMap({ routes, selected, onSelect, heatmap, mode, ho
       label.type = 'button'
       label.className = 'map-label'
       element('b', route.id, label)
-      element('span', `${duration(route.duration_min)}, ${miles(route.distance_mi)}`, label)
+      element('span', duration(route.duration_min), label)
+      element('span', miles(route.distance_mi), label).className = 'map-label-miles'
       label.setAttribute('aria-pressed', String(route.id === selected))
       label.addEventListener('click', () => {
         onSelect(route.id)

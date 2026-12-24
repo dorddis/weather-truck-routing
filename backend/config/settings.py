@@ -39,6 +39,7 @@ MIDDLEWARE = [
 WHITENOISE_ROOT = Path(__file__).resolve().parent.parent / "site"
 WHITENOISE_INDEX_FILE = True
 WHITENOISE_ALLOW_ALL_ORIGINS = False
+WHITENOISE_IMMUTABLE_FILE_TEST = r"^/assets/"  # Vite puts a hash in these names.
 
 SECURE_CSP = {
     "default-src": [CSP.SELF],

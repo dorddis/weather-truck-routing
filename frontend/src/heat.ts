@@ -41,7 +41,7 @@ export function blend(hours: Float32Array[], hour: number, out: Float32Array): v
 
 const channels = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16))
 
-/** Solid colour inside a level, a short fade where the next one starts. */
+/** Solid color inside a level, a short fade where the next one starts. */
 function colorTable(): Uint8ClampedArray {
   const colors = Object.values(LEVEL_COLORS).map(channels)
   const table = new Uint8ClampedArray(COLOR_STEPS * 4)

@@ -49,7 +49,7 @@ export function TimeSlider({ departure, timezone, lastHour, hour, onHour, mode, 
         >
           {running ? 'Pause' : 'Play'}
         </Button>
-        <Typography aria-live={running ? 'off' : 'polite'} sx={{ fontWeight: 600, flexGrow: 1 }}>
+        <Typography aria-live={running ? 'off' : 'polite'} sx={{ fontWeight: 600, flexGrow: 1, order: { xs: -1, sm: 0 }, flexBasis: { xs: '100%', sm: 0 } }}>
           {fullTime(shown, timezone)}
           <Typography component="span" variant="body2" color="text.secondary">
             {hour === 0 ? ' at departure' : `, ${hour} h after departure`}
@@ -93,6 +93,9 @@ export function TimeSlider({ departure, timezone, lastHour, hour, onHour, mode, 
           <LevelTag key={level} color={LEVEL_COLORS[level]} text={LEVEL_NAMES[level]} />
         ))}
       </Stack>
+      <Typography variant="caption" component="p" color="text.secondary" sx={{ mt: 0.5 }}>
+        Road colors show the risk when the truck gets there. The shading shows the weather at the hour above.
+      </Typography>
     </Box>
   )
 }

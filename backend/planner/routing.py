@@ -109,8 +109,11 @@ Router = Callable[[Sequence[Point], str | None], list[Route]]
 def find_routes(origin: Point, destination: Point) -> RouteSet:
     """Cached, and the lock makes parallel requests for one trip share one lookup."""
     key = "routes:{:.4f},{:.4f}:{:.4f},{:.4f}".format(*origin, *destination)
+    found: RouteSet | None = cache.get(key)
+    if found is not None:
+        return found
     with _lock:
-        found: RouteSet | None = cache.get(key)
+        found = cache.get(key)
         if found is None:
             found = _find_routes(origin, destination)
             cache.set(key, found, DEGRADED_TTL_S if found.degraded else ROUTES_TTL_S)

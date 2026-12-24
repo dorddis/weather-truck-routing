@@ -1,6 +1,6 @@
 """Interstate junction cities that a third route may be sent through.
 
-Coordinates are city centres. `routing.py` asks the router to snap to a motorway nearby.
+Coordinates are city centers. The truck passes through and does not stop.
 """
 
 HUBS: dict[str, tuple[float, float]] = {

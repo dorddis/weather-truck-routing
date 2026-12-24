@@ -3,7 +3,7 @@ import type { PlannedRoute } from '../api'
 import { miles } from '../format'
 import { LEVEL_COLORS, LEVEL_NAMES, LEVELS } from '../risk'
 
-/** The route from start to end, coloured by risk, with the miles per level written out. */
+/** The route from start to end, colored by risk, with the miles per level written out. */
 export function RiskStrip({ route }: { route: PlannedRoute }) {
   return (
     <>

@@ -10,7 +10,7 @@ export const LEVEL_NAMES: Record<Level, string> = {
   5: 'No Travel',
 }
 
-/** Each level is darker than the one before, so the order also reads without colour vision. */
+/** Each level is darker than the one before, so the order also reads without color vision. */
 export const LEVEL_COLORS: Record<Level, string> = {
   1: '#58b08c',
   2: '#f0c02e',

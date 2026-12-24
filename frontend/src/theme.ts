@@ -5,7 +5,7 @@ import '@fontsource/barlow-semi-condensed/latin-600.css'
 import '@fontsource/barlow-semi-condensed/latin-700.css'
 import { createTheme } from '@mui/material/styles'
 
-/** Barlow is drawn after highway signs and number plates. All fonts and colours are set here. */
+/** Barlow is drawn after highway signs and license plates. All fonts and colors are set here. */
 const text = '"Barlow", "Barlow Fallback", sans-serif'
 const heading = { fontFamily: '"Barlow Semi Condensed", "Barlow Fallback", sans-serif', fontWeight: 700 }
 

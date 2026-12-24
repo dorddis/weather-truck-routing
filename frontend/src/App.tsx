@@ -105,6 +105,7 @@ export function App() {
 
   // A wrong input belongs next to its field, so the form opens again.
   const inputProblem = plan.error instanceof ApiError && plan.error.code === 'invalid_input' ? plan.error : undefined
+  const roadProblem = roads.error instanceof ApiError && roads.error.code === 'invalid_input' ? undefined : roads.error
   const formOpen = editing || Boolean(inputProblem)
   const planned = request.kind !== 'none' && !formOpen
   const loading = plan.isFetching || saved.isFetching || roads.isFetching
@@ -163,6 +164,7 @@ export function App() {
           {planned && savedId && result && trip && (
             <Alert
               severity="info"
+              variant="outlined"
               icon={false}
               action={
                 <Button
@@ -180,9 +182,9 @@ export function App() {
             </Alert>
           )}
           {saved.error && savedId && <Problem text={saved.error.message} onRetry={() => void saved.refetch()} />}
-          {roads.error && !result && !savedId && (
+          {roadProblem && !result && !savedId && (
             <Problem
-              text={roads.error.message}
+              text={roadProblem.message}
               onRetry={() => {
                 void roads.refetch()
                 if (live) {
