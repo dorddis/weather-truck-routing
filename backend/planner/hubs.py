@@ -103,6 +103,7 @@ HUBS: dict[str, tuple[float, float]] = {
     "Salina KS": (38.8403, -97.6114),
     "Salt Lake City UT": (40.7608, -111.8910),
     "San Antonio TX": (29.4241, -98.4936),
+    "San Diego CA": (32.7157, -117.1611),
     "Savannah GA": (32.0809, -81.0912),
     "Scranton PA": (41.4090, -75.6624),
     "Shreveport LA": (32.5252, -93.7502),
