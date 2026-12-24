@@ -20,6 +20,7 @@ import { duration, fullTime, inches, miles } from '../format'
 import { bounds, labelPoints, positionAt, slice } from '../geometry'
 import { type HeatMode, HeatRenderer, HOUR_MS } from '../heat'
 import { LEVEL_COLORS, LEVEL_NAMES } from '../risk'
+import { theme } from '../theme'
 
 setWorkerUrl(workerUrl)
 
@@ -27,9 +28,11 @@ const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron'
 const PLAIN_STYLE: StyleSpecification = {
   version: 8,
   sources: {},
-  layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#e6ebee' } }],
+  layers: [{ id: 'background', type: 'background', paint: { 'background-color': theme.palette.background.default } }],
 }
 const UNITED_STATES: [number, number, number, number] = [-122, 27, -72, 48]
+const INK = theme.palette.text.primary
+const PAPER = theme.palette.background.paper
 const SMALL_MAP_PX = 600
 const NO_FEATURES: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] }
 
@@ -78,7 +81,7 @@ const LEVEL_COLOR: ExpressionSpecification = [
   LEVEL_COLORS[4],
   5,
   LEVEL_COLORS[5],
-  '#5b6c7a',
+  theme.palette.grey[600],
 ]
 
 function addLayers(map: MapLibre): void {
@@ -95,7 +98,7 @@ function addLayers(map: MapLibre): void {
     id: 'checkpoints',
     type: 'circle',
     source: 'checkpoints',
-    paint: { 'circle-color': LEVEL_COLOR, 'circle-stroke-color': '#fcfdfe' },
+    paint: { 'circle-color': LEVEL_COLOR, 'circle-stroke-color': PAPER },
   })
 }
 
@@ -110,7 +113,7 @@ function showSelection(map: MapLibre, selected: string | undefined): void {
   map.setLayoutProperty('route-edge', 'line-sort-key', order)
   map.setLayoutProperty('route-line', 'line-sort-key', order)
   map.setLayoutProperty('checkpoints', 'circle-sort-key', order)
-  map.setPaintProperty('route-edge', 'line-color', pick('#15212b', '#fcfdfe'))
+  map.setPaintProperty('route-edge', 'line-color', pick(INK, PAPER))
   map.setPaintProperty('route-edge', 'line-width', pick(8.5, 6))
   map.setPaintProperty('route-line', 'line-width', pick(5, 3.5))
   map.setPaintProperty('checkpoints', 'circle-radius', pick(5.5, 3))

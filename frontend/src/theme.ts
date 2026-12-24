@@ -17,6 +17,7 @@ export const theme = createTheme({
     text: { primary: '#15212b', secondary: '#4d5b67' },
     background: { default: '#eff3f6', paper: '#fcfdfe' },
     divider: '#d3dbe1',
+    grey: { 600: '#5b6c7a' },
     info: { main: '#17609c' },
     error: { main: '#a81e18' },
     warning: { main: '#8a5200' },
