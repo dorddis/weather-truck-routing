@@ -25,6 +25,10 @@ docker run --rm -p 8000:8000 -e DJANGO_SECRET_KEY=any-long-random-text truck-rou
 
 Open http://localhost:8000.
 
+**On Render**
+
+`render.yaml` describes the service, so [this link](https://render.com/deploy?repo=https://github.com/dorddis/weather-truck-routing) sets it up on the free plan. That plan sleeps after 15 minutes without visitors, and the next visit then takes about a minute.
+
 **For development**
 
 You need [uv](https://docs.astral.sh/uv/) and Node 22 or newer. Use two terminals, both starting in this folder.

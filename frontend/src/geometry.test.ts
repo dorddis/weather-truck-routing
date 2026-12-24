@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import type { PathPoint } from './api'
-import { bounds, labelPoints, positionAt, slice } from './geometry'
+import { bounds, labelPoints, positionAt, slice, verticalShifts } from './geometry'
 
 const path: PathPoint[] = [
   [-100, 40, 0, 0],
@@ -41,4 +41,19 @@ it('puts a label where the routes are far apart', () => {
 
 it('covers all paths', () => {
   expect(bounds([path])).toEqual([-100, 40, -98, 41])
+})
+
+it('moves labels apart until none covers another, and leaves the first where it is', () => {
+  const boxes = [
+    { left: 0, top: 100, width: 140, height: 30 },
+    { left: 60, top: 90, width: 140, height: 30 },
+    { left: 40, top: 110, width: 140, height: 30 },
+    { left: 400, top: 100, width: 140, height: 30 },
+  ]
+  const shifts = verticalShifts(boxes)
+  expect(shifts[0]).toBe(0)
+  expect(shifts[3]).toBe(0)
+  const tops = boxes.slice(0, 3).map((box, i) => box.top + (shifts[i] ?? 0)).sort((a, b) => a - b)
+  expect((tops[1] ?? 0) - (tops[0] ?? 0)).toBeGreaterThanOrEqual(30)
+  expect((tops[2] ?? 0) - (tops[1] ?? 0)).toBeGreaterThanOrEqual(30)
 })

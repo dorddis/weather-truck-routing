@@ -17,7 +17,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Checkpoint, HeatmapAnswer, PlannedRoute, Route } from '../api'
 import { duration, fullTime, inches, miles } from '../format'
-import { bounds, labelPoints, positionAt, slice } from '../geometry'
+import { bounds, labelPoints, positionAt, slice, verticalShifts } from '../geometry'
 import { type HeatMode, HeatRenderer, HOUR_MS } from '../heat'
 import { LEVEL_COLORS, LEVEL_NAMES } from '../risk'
 import { theme } from '../theme'
@@ -34,6 +34,7 @@ const UNITED_STATES: [number, number, number, number] = [-122, 27, -72, 48]
 const INK = theme.palette.text.primary
 const PAPER = theme.palette.background.paper
 const SMALL_MAP_PX = 600
+const LABEL_OFFSET_PX = 10
 const NO_FEATURES: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] }
 
 interface Props {
@@ -268,10 +269,24 @@ export default function RouteMap({ routes, selected, onSelect, heatmap, mode, ho
       const place = places[i] ?? [0, 0]
       // Labels point to the middle of the map, so they are not cut off at its edge.
       const toTheLeft = place[0] > (west + east) / 2
-      return new Marker({ element: label, anchor: toTheLeft ? 'right' : 'left', offset: [toTheLeft ? -10 : 10, 0] })
-        .setLngLat(place)
-        .addTo(map)
+      const marker = new Marker({ element: label, anchor: toTheLeft ? 'right' : 'left' }).setLngLat(place).addTo(map)
+      return { marker, label, toTheLeft, isSelected: route.id === selected }
     })
+    const spread = () => {
+      const inOrder = labels.toSorted((a, b) => Number(b.isSelected) - Number(a.isSelected))
+      const shifts = verticalShifts(
+        inOrder.map(({ marker, label, toTheLeft }) => {
+          const { x, y } = map.project(marker.getLngLat())
+          const { offsetWidth: width, offsetHeight: height } = label
+          return { left: toTheLeft ? x - LABEL_OFFSET_PX - width : x + LABEL_OFFSET_PX, top: y - height / 2, width, height }
+        }),
+      )
+      inOrder.forEach(({ marker, toTheLeft }, i) => {
+        marker.setOffset([toTheLeft ? -LABEL_OFFSET_PX : LABEL_OFFSET_PX, shifts[i] ?? 0])
+      })
+    }
+    spread()
+    const moved = map.on('moveend', spread)
     trucks.current = routes.filter(isPlanned).map((route) => {
       const truck = document.createElement('div')
       truck.className = 'map-truck'
@@ -281,7 +296,8 @@ export default function RouteMap({ routes, selected, onSelect, heatmap, mode, ho
       return { marker: new Marker({ element: truck }).setLngLat(at).addTo(map), path: route.path }
     })
     return () => {
-      labels.forEach((label) => label.remove())
+      moved.unsubscribe()
+      labels.forEach(({ marker }) => marker.remove())
       trucks.current.forEach(({ marker }) => marker.remove())
       trucks.current = []
     }

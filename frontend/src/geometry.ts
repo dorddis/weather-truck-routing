@@ -50,3 +50,31 @@ export function bounds(paths: PathPoint[][]): [number, number, number, number] {
   const most = (values: number[]) => values.reduce((a, b) => Math.max(a, b), -Infinity)
   return [least(lons), least(lats), most(lons), most(lats)]
 }
+
+export interface ScreenBox {
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
+const LABEL_GAP_PX = 4
+
+/** How many pixels each box must move up or down so that none covers another. Earlier boxes keep the better place. */
+export function verticalShifts(boxes: ScreenBox[]): number[] {
+  const placed: ScreenBox[] = []
+  const overlaps = (a: ScreenBox, b: ScreenBox) =>
+    a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height
+  return boxes.map((box) => {
+    const shifts = placed
+      .flatMap((other) => [
+        other.top - LABEL_GAP_PX - box.height - box.top,
+        other.top + other.height + LABEL_GAP_PX - box.top,
+      ])
+      .sort((a, b) => Math.abs(a) - Math.abs(b))
+    const shift =
+      [0, ...shifts].find((by) => !placed.some((other) => overlaps({ ...box, top: box.top + by }, other))) ?? 0
+    placed.push({ ...box, top: box.top + shift })
+    return shift
+  })
+}

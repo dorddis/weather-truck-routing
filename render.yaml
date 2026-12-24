@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: weather-truck-routing
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        fromService:
+          name: weather-truck-routing
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: APP_USER_AGENT
+        value: weather-truck-routing/1.0 (+https://github.com/dorddis/weather-truck-routing)
