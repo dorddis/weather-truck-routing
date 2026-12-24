@@ -1,0 +1,39 @@
+[project]
+name = "weather-truck-routing-api"
+version = "1.0.0"
+description = "Django API: truck routes, weather at arrival time, risk and recommendation"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.1,<6.2",
+    "gunicorn>=27.0.1",
+    "httpx[http2]>=0.29,<0.30",
+    "tzdata>=2026.1",
+    "tzfpy>=2.2,<3",
+    "whitenoise[brotli]>=6.12.0",
+]
+
+[dependency-groups]
+dev = ["django-stubs>=6.1", "mypy>=2.5", "pytest>=9.2", "ruff>=0.17"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:No directory at"]  # The built frontend is not needed here.
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PL"]
+ignore = ["PLR0913", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]  # Django needs its settings before the app is imported.
+
+[tool.mypy]
+strict = true
+files = ["config", "planner"]
