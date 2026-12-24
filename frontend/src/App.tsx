@@ -1,6 +1,6 @@
 import { Alert, Box, Button, LinearProgress, Skeleton, Stack, Typography } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
-import { lazy, Suspense, useCallback, useState } from 'react'
+import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import {
   ApiError,
   getJson,
@@ -40,6 +40,8 @@ export function App() {
   const [chosen, setChosen] = useState<string>()
   const [hour, setHour] = useState(0)
   const [mode, setMode] = useState<HeatMode>('worst')
+
+  const panel = useRef<HTMLElement>(null)
 
   const live = request.kind === 'live' ? request.trip : undefined
   const savedId = request.kind === 'saved' ? request.id : undefined
@@ -94,6 +96,9 @@ export function App() {
     setEditing(false)
     setChosen(undefined)
     setHour(0)
+    // The page scrolls on a phone, the panel on a desktop.
+    document.documentElement.scrollTop = 0
+    if (panel.current) panel.current.scrollTop = 0
   }
   const planLive = (next: Trip) => {
     setEnds({ origin: next.origin, destination: next.destination })
@@ -128,7 +133,7 @@ export function App() {
         <Typography variant="h1">Weather-Aware Truck Routing</Typography>
       </Box>
 
-      <Box component="main" sx={{ gridArea: 'panel', position: 'relative', overflowY: { md: 'auto' }, px: 2.5, py: 2.5 }}>
+      <Box component="main" ref={panel} sx={{ gridArea: 'panel', position: 'relative', overflowY: { md: 'auto' }, px: 2.5, py: 2.5 }}>
         {loading && (
           <LinearProgress aria-label="Loading" sx={{ position: { xs: 'absolute', md: 'sticky' }, top: { xs: 0, md: -20 }, left: 0, right: 0, mx: { md: -2.5 }, mt: { md: -2.5 } }} />
         )}

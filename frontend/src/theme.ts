@@ -33,6 +33,11 @@ export const theme = createTheme({
     button: { fontWeight: 600, fontSize: '1rem', textTransform: 'none' },
   },
   components: {
+    MuiButtonBase: {
+      styleOverrides: {
+        root: { '&.Mui-focusVisible': { outline: '3px solid #17609c', outlineOffset: 2, zIndex: 1 } },
+      },
+    },
     MuiButton: { defaultProps: { disableElevation: true } },
     MuiToggleButton: { styleOverrides: { root: { fontSize: '0.9375rem', fontWeight: 500 } } },
     MuiCssBaseline: {
