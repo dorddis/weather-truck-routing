@@ -105,7 +105,7 @@ Open http://localhost:5173.
 - Forecasts reach 16 days ahead. A trip that ends later is refused.
 - The truck is always 13 ft 6 in high, 8 ft 6 in wide, 72 ft long and 80,000 lb. The load weight you enter changes the risk, not the roads.
 - Trips over about 930 miles in a straight line are too long for the truck router. They use a car profile, and the page says so.
-- Driving time does not change with the weather or live traffic. Road closures are not included.
+- Driving time does not change with the weather or live traffic. Road closures are not included, also not mountain passes that close in winter.
 - The cache and the request limits live in one process, so run one instance.
 
 ## Tests
