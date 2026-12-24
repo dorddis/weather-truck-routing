@@ -56,8 +56,13 @@ DATABASES: dict[str, dict[str, str]] = {}
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "OPTIONS": {"MAX_ENTRIES": 20_000},
-    }
+        "OPTIONS": {"MAX_ENTRIES": 20_000},  # Forecasts, about 4 KB each.
+    },
+    "routes": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "routes",
+        "OPTIONS": {"MAX_ENTRIES": 100},  # The routes of one trip take about 1 MB.
+    },
 }
 
 USE_TZ = True

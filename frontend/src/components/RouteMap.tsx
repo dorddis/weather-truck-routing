@@ -224,11 +224,23 @@ export default function RouteMap({ routes, selected, onSelect, heatmap, mode, ho
   }, [routes])
   useEffect(() => {
     if (!map || !roads) return
-    const small = map.getContainer().clientWidth < SMALL_MAP_PX
-    map.fitBounds(bounds(latestRoutes.current.map((route) => route.path)), {
-      padding: small ? 36 : { top: 60, bottom: 60, left: 70, right: 90 },
-      duration: 0,
+    const fit = () => {
+      const small = map.getContainer().clientWidth < SMALL_MAP_PX
+      map.fitBounds(bounds(latestRoutes.current.map((route) => route.path)), {
+        padding: small ? 36 : { top: 60, bottom: 60, left: 70, right: 90 },
+        duration: 0,
+      })
+    }
+    fit()
+    // The time slider appears later and makes the map shorter. Fit again, unless the user moved the map.
+    const resize = map.on('resize', fit)
+    const move = map.on('movestart', (event) => {
+      if ('originalEvent' in event && event.originalEvent instanceof UIEvent) resize.unsubscribe()
     })
+    return () => {
+      resize.unsubscribe()
+      move.unsubscribe()
+    }
   }, [map, roads])
 
   useEffect(() => {

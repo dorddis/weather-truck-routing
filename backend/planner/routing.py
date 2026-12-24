@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from itertools import chain, pairwise, starmap
 from typing import Any
 
-from django.core.cache import cache
+from django.core.cache import caches
 
 from planner.geo import (
     Point,
@@ -108,7 +108,8 @@ Router = Callable[[Sequence[Point], str | None], list[Route]]
 
 def find_routes(origin: Point, destination: Point) -> RouteSet:
     """Cached, and the lock makes parallel requests for one trip share one lookup."""
-    key = "routes:{:.4f},{:.4f}:{:.4f},{:.4f}".format(*origin, *destination)
+    cache = caches["routes"]
+    key = "{:.4f},{:.4f}:{:.4f},{:.4f}".format(*origin, *destination)
     found: RouteSet | None = cache.get(key)
     if found is not None:
         return found

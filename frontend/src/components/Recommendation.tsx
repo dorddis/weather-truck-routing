@@ -58,7 +58,7 @@ export function describe(plan: PlanAnswer): { title: string; lines: string[] } {
     lines.push(
       `Route ${fastest} is the fastest but has ${drawback(quickest, best)}. Route ${best.id} takes ${duration(extra_min)} more and is ${distance}.`,
     )
-  } else if (second) {
+  } else if (second && decided_by !== 'Shortest travel time') {
     lines.push('It is also the fastest route.')
   }
   return { title: `Take route ${best.id}`, lines }

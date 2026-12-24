@@ -20,3 +20,8 @@ it('says so when the best route is also the fastest', () => {
   const { lines } = describe(withAdvice({ order: ['A', 'B', 'C'], fastest: 'A', extra_min: 0, extra_mi: 0 }))
   expect(lines).toContain('It is also the fastest route.')
 })
+
+it('does not say twice that a route is the fastest', () => {
+  const { lines } = describe(withAdvice({ order: ['A', 'B', 'C'], fastest: 'A', extra_min: 0, extra_mi: 0, decided_by: 'Shortest travel time' }))
+  expect(lines).toEqual(['Shortest travel time: 6 h 48 min, against 9 h 40 min on route B.'])
+})

@@ -9,7 +9,7 @@ django.setup()
 
 import httpx
 import pytest
-from django.core.cache import cache
+from django.core.cache import caches
 from django.test.utils import setup_test_environment
 
 from planner import http
@@ -20,7 +20,8 @@ setup_test_environment()
 
 @pytest.fixture(autouse=True)
 def _empty_cache() -> None:
-    cache.clear()
+    for cache in caches.all():
+        cache.clear()
 
 
 @pytest.fixture(autouse=True)
